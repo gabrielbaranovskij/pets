@@ -25,4 +25,10 @@ public class User {
     protected String email;
     protected String password; // BCrypt
 
+    public User(String email, String password) {
+        this.email = email;
+        this.password = password;
+
+        System.out.println("User created");
+    }
 }

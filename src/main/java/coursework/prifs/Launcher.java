@@ -1,8 +1,10 @@
 package coursework.prifs;
 
-import javafx.application.Application;
-import lombok.var;
+import coursework.prifs.model.User;
+import utils.ServiceMenuControls;
+import utils.UserMenuControls;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Launcher {
@@ -11,6 +13,7 @@ public class Launcher {
 
         Scanner scanner = new Scanner(System.in);
         var command = "";
+        var userList = new ArrayList<User>();
         while (!command.equals("q")) {
             System.out.println("""
                     u - work with users
@@ -22,15 +25,20 @@ public class Launcher {
 
             switch (command) {
                 case "u": {
-
+                    UserMenuControls.generateUserMenu(scanner, userList);
                 }
                 break;
                 case "srv": {
-
+                    ServiceMenuControls.generateServiceMenu();
                 }
                 break;
-                default:
+                case "q": {
+                    System.out.println("Quit called");
+                }
+                break;
+                default: {
                     System.out.println("?");
+                }
             }
         }
     }
