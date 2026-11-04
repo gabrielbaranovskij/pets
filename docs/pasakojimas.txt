@@ -1,0 +1,53 @@
+PETCARE LABORAI: ką rodyti ir ką sakyti
+
+PRIEŠ PRADEDANT (patikrink namuose)
+- Įjungtas MySQL (XAMPP, Start)
+- Paleidimas: ./mvnw javafx:run
+- Prisijungimas: admin / admin
+- Pasidaryk 1-2 adresus ir kelis įrašus iš anksto, kad lentelės nebūtų tuščios
+
+=== LAB1: klasės ir GUI ===
+
+1. KLASĖS (rodyti class-diagram.puml nuotrauką)
+- Pagrindinės: Company, PetOwner, Pet, Caretaker, CompanyManager, PetService, Address, Review, Comment, WorkDay, ServiceReport
+- Ryšiai: Company turi paslaugas (kompozicija, trinant įmonę dingsta jos paslaugos), įmonė turi adresą
+- Komentaras turi nuorodą į tėvinį komentarą (atsakymai į atsakymus)
+- Slaptažodžiai saugomi kaip BCrypt hash, ne tekstu
+
+2. GUI (rodyti gyvai)
+- Prisijungimo langas, tada pagrindinis langas
+- Tab'ai viršuje: kiekviena klasė turi savo skiltį (Users, Companies, Addresses ir t.t.)
+- Lentelė rodo duomenis iš DB
+- Create / Edit atidaro papildomą langą su forma
+- Forma: tekstiniai laukai, datos, checkbox, FileChooser nuotraukai
+- Combo ir sąrašai pildomi iš DB (pvz. Address pasirenkamas iš jau sukurtų adresų, todėl adresą pirma reikia sukurti skiltyje Addresses)
+
+3. VALIDACIJA
+- Pabandyk išsaugoti tuščią privalomą lauką: forma rodo klaidos tekstą ir neišsaugo
+- Pabandyk blogą platumą (pvz. 200): pasako, kad turi būti tarp -90 ir 90
+- Pavyzdys su data ar kaina, kuri negali būti neigiama
+
+4. CRUD GUI
+- Create: pridėti įrašą
+- Read: lentelė + paieška ir filtrai viršuje
+- Update: pažymėti eilutę, Edit
+- Delete: pažymėti eilutę, Delete (paklausia patvirtinimo)
+
+=== LAB2: DB logika ===
+
+1. PRISIJUNGIMAS: meniu Data -> Connect / Disconnect, apačioje rodo "Database: connected"
+   Jei MySQL išjungtas, parodo klaidos langą
+2. GAVIMAS: pilnas sąrašas ir filtruotas (filtras vykdomas DB užklausoje, ne programoje)
+3. ĮRAŠYMAS: Create bet kurioje skiltyje, tada parodyk, kad įrašas liko po Refresh all
+4. ŠALINIMAS: Delete, tada Refresh all
+5. REDAGAVIMAS: Edit, pakeisk lauką, tada Refresh all
+
+KAS UŽ KULISŲ (jei paklaus)
+- Hibernate / JPA, MySQL, persistence.xml (hbm2ddl update, lentelės sukuriamos pačios)
+- Vienas bendras GenericHibernate su CRUD visoms klasėms, CustomHibernate prideda filtravimą
+- Testai su H2: ./mvnw test, 22 testai
+
+JEI PAKLAUS "KODĖL TAIP"
+- Viena bendra CRUD klasė visoms esybėms, kad nereikėtų kartoti kodo 11 kartų
+- Forma generuojama iš laukų aprašo (FieldSpec), todėl nauja klasė = keli eilutės
+- Hash vietoj slaptažodžio, nes slaptažodžio DB laikyti tekstu negalima

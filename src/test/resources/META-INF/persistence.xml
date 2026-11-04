@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+    <persistence-unit name="PetCareTest">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>coursework.courseworkprif.model.Address</class>
+        <class>coursework.courseworkprif.model.Administrator</class>
+        <class>coursework.courseworkprif.model.Caretaker</class>
+        <class>coursework.courseworkprif.model.Comment</class>
+        <class>coursework.courseworkprif.model.Company</class>
+        <class>coursework.courseworkprif.model.CompanyManager</class>
+        <class>coursework.courseworkprif.model.Incident</class>
+        <class>coursework.courseworkprif.model.Message</class>
+        <class>coursework.courseworkprif.model.Pet</class>
+        <class>coursework.courseworkprif.model.PetOwner</class>
+        <class>coursework.courseworkprif.model.PetService</class>
+        <class>coursework.courseworkprif.model.ReportPhoto</class>
+        <class>coursework.courseworkprif.model.Reservation</class>
+        <class>coursework.courseworkprif.model.Review</class>
+        <class>coursework.courseworkprif.model.ServiceReport</class>
+        <class>coursework.courseworkprif.model.StatusChange</class>
+        <class>coursework.courseworkprif.model.TimeOff</class>
+        <class>coursework.courseworkprif.model.User</class>
+        <class>coursework.courseworkprif.model.WorkBreak</class>
+        <class>coursework.courseworkprif.model.WorkDay</class>
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:test;DB_CLOSE_DELAY=-1"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+            <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
+        </properties>
+    </persistence-unit>
+</persistence>

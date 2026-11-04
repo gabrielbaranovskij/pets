@@ -1,0 +1,201 @@
+@startuml PetCare
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+skinparam ArrowColor black
+hide circle
+hide empty methods
+
+abstract class User {
+  - id: int
+  - username: String
+  - passwordHash: String
+  - name: String
+  - surname: String
+  - email: String
+  - phone: String
+  - isBlocked: boolean
+  - dateCreated: LocalDateTime
+  - dateModified: LocalDateTime
+}
+class PetOwner {
+  - birthDate: LocalDate
+}
+class Caretaker {
+  - employmentDate: LocalDate
+  - bio: String
+  - maxConcurrentPets: int
+  + getRating(): double
+}
+class CompanyManager
+class Administrator
+
+class Company {
+  - id: int
+  - name: String
+  - companyCode: String
+  - website: String
+  - description: String
+  + getRating(): double
+}
+class Address {
+  - id: int
+  - street: String
+  - city: String
+  - postalCode: String
+  - country: String
+  - latitude: double
+  - longitude: double
+}
+class Pet {
+  - id: int
+  - name: String
+  - species: PetSpecies
+  - size: PetSize
+  - breed: String
+  - birthDate: LocalDate
+  - notes: String
+}
+class PetService {
+  - id: int
+  - title: String
+  - description: String
+  - serviceType: ServiceType
+  - location: ServiceLocation
+  - price: double
+  - durationMinutes: int
+  - allowedSpecies: Set<PetSpecies>
+  - allowedSizes: Set<PetSize>
+  - isActive: boolean
+  - temporarilyUnavailable: boolean
+}
+class WorkDay {
+  - id: int
+  - dayOfWeek: DayOfWeek
+  - startTime: LocalTime
+  - endTime: LocalTime
+}
+class WorkBreak {
+  - id: int
+  - startTime: LocalTime
+  - endTime: LocalTime
+}
+class TimeOff {
+  - id: int
+  - startDate: LocalDate
+  - endDate: LocalDate
+  - reason: String
+  - type: TimeOffType
+}
+class Reservation {
+  - id: int
+  - startTime: LocalDateTime
+  - endTime: LocalDateTime
+  - price: double
+  - status: ReservationStatus
+  - comment: String
+}
+class StatusChange {
+  - id: int
+  - oldStatus: ReservationStatus
+  - newStatus: ReservationStatus
+  - changedAt: LocalDateTime
+}
+class Message {
+  - id: int
+  - text: String
+  - sentAt: LocalDateTime
+  - readAt: LocalDateTime
+  - isEdited: boolean
+}
+class ServiceReport {
+  - id: int
+  - actualStart: LocalDateTime
+  - actualEnd: LocalDateTime
+  - actionsDescription: String
+  - wasFed: boolean
+  - distanceWalkedKm: double
+}
+class ReportPhoto {
+  - id: int
+  - filePath: String
+  - uploadedAt: LocalDateTime
+}
+class Incident {
+  - id: int
+  - description: String
+  - status: IncidentStatus
+  - regDate: LocalDateTime
+  - dateChanged: LocalDateTime
+}
+class Review {
+  - id: int
+  - rating: int
+  - comment: String
+  - petBehaviorRating: Integer
+  - isActive: boolean
+  - dateCreated: LocalDateTime
+}
+class Comment {
+  - id: int
+  - text: String
+  - dateCreated: LocalDateTime
+  - dateEdited: LocalDateTime
+}
+
+
+note as Enums
+  <b>Enumeracijos</b>
+  PetSpecies: DOG, CAT, BIRD, RODENT, REPTILE, OTHER
+  PetSize: SMALL, MEDIUM, LARGE
+  ServiceType: VETERINARY, GROOMING, WALKING, BOARDING, SITTING, TRAINING
+  ServiceLocation: AT_PROVIDER, AT_CLIENT_HOME, OUTDOORS
+  ReservationStatus: PENDING, CONFIRMED, IN_PROGRESS, COMPLETED, CANCELLED, REJECTED
+  IncidentStatus: CREATED, ACCEPTED, RESOLVED, CANCELLED
+  TimeOffType: VACATION, UNAVAILABLE
+end note
+
+User <|-- PetOwner
+User <|-- Caretaker
+User <|-- CompanyManager
+User <|-- Administrator
+
+PetOwner "1" *-- "0..*" Pet : owns
+PetOwner "1" *-- "1" Address
+Company "1" *-- "1" Address
+Company "1" *-- "0..*" PetService : offers
+Company "0..1" o-- "0..*" Caretaker : employs
+Company "1" -- "1..*" CompanyManager : managed by
+
+PetService "0..*" o-- "0..*" Caretaker : assigned
+Caretaker "1" *-- "0..*" WorkDay
+WorkDay "1" *-- "0..*" WorkBreak
+Caretaker "1" *-- "0..*" TimeOff
+
+PetOwner "1" -- "0..*" Reservation : makes
+Pet "1" -- "0..*" Reservation
+PetService "1" -- "0..*" Reservation
+Caretaker "0..1" -- "0..*" Reservation : performs
+Reservation "1" *-- "0..*" StatusChange
+Reservation "1" *-- "0..*" Message
+User "1" -- "0..*" Message : sender
+
+Reservation "1" *-- "0..1" ServiceReport
+ServiceReport "1" *-- "0..*" ReportPhoto
+ServiceReport "1" *-- "0..*" Incident
+
+Reservation "1" o-- "0..2" Review
+User "1" -- "0..*" Review : author
+Company "0..1" -- "0..*" Review : about
+User "0..1" -- "0..*" Review : about
+
+User "1" -- "0..*" Comment : author
+Company "0..1" -- "0..*" Comment : profile
+Caretaker "0..1" -- "0..*" Comment : profile
+Comment "0..1" o-- "0..*" Comment : replies / parent
+
+@enduml

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="coursework.courseworkprif.fxcontrollers.MainForm">
+   <top>
+      <MenuBar>
+         <menus>
+            <Menu mnemonicParsing="false" text="File">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#logout" text="Logout" />
+                  <SeparatorMenuItem />
+                  <MenuItem mnemonicParsing="false" onAction="#exit" text="Exit" />
+               </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="Data">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#refreshAll" text="Refresh all" />
+                  <SeparatorMenuItem />
+                  <MenuItem fx:id="connectItem" mnemonicParsing="false" onAction="#connect" text="Connect" />
+                  <MenuItem fx:id="disconnectItem" mnemonicParsing="false" onAction="#disconnect" text="Disconnect" />
+               </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="Help">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#about" text="About" />
+               </items>
+            </Menu>
+         </menus>
+      </MenuBar>
+   </top>
+   <center>
+      <StackPane fx:id="content" />
+   </center>
+   <bottom>
+      <HBox spacing="20.0" styleClass="status-bar">
+         <children>
+            <Label fx:id="userStatus" />
+            <Label fx:id="dbStatus" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
