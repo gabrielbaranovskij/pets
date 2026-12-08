@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp"
+    tools:context=".SearchActivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_type" />
+        <Spinner android:id="@+id/typeSpinner" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <EditText android:id="@+id/minPrice" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/min_price" android:inputType="numberDecimal" />
+        <EditText android:id="@+id/maxPrice" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/max_price" android:inputType="numberDecimal" />
+        <EditText android:id="@+id/city" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/city" android:inputType="text" />
+        <EditText android:id="@+id/lat" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/latitude" android:inputType="numberDecimal|numberSigned" />
+        <EditText android:id="@+id/lon" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/longitude" android:inputType="numberDecimal|numberSigned" />
+        <EditText android:id="@+id/maxDistanceKm" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/max_distance" android:inputType="numberDecimal" />
+        <EditText android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/date_hint" android:inputType="text" />
+        <EditText android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/time_hint" android:inputType="text" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_species" />
+        <Spinner android:id="@+id/speciesSpinner" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_size" />
+        <Spinner android:id="@+id/sizeSpinner" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <EditText android:id="@+id/maxDuration" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/max_duration" android:inputType="number" />
+        <EditText android:id="@+id/minRating" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/min_rating" android:inputType="numberDecimal" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_location" />
+        <Spinner android:id="@+id/locationSpinner" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <CheckBox android:id="@+id/availableOnly" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/available_only" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_sort" />
+        <Spinner android:id="@+id/sortSpinner" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="search"
+        android:text="@string/search" />
+
+    <ListView
+        android:id="@+id/resultList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

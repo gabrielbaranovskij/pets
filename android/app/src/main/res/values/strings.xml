@@ -1,0 +1,98 @@
+<resources>
+    <string name="app_name">PetCare</string>
+    <string name="login_btn">Login</string>
+    <string name="login_hint">Login</string>
+    <string name="password_hint">Password</string>
+    <string name="login_failed">Login failed</string>
+    <string name="connection_failed">Connection failed</string>
+    <string name="use_desktop_app">Use the desktop app</string>
+    <string name="welcome">Welcome, %1$s %2$s</string>
+    <string name="search_services">Search services</string>
+    <string name="my_pets">My pets</string>
+    <string name="my_reservations">My reservations</string>
+    <string name="logout">Logout</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="any">Any</string>
+    <string name="saved">Saved</string>
+    <string name="deleted">Deleted</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="submit">Submit</string>
+    <string name="send">Send</string>
+    <string name="edited">(edited)</string>
+    <string name="rating_value">Rating %.1f</string>
+    <string name="species_sizes">Species: %1$s, sizes: %2$s</string>
+    <string name="profile_comments">Profile &amp; comments</string>
+
+    <string name="label_type">Service type</string>
+    <string name="label_species">Species</string>
+    <string name="label_size">Size</string>
+    <string name="label_location">Location</string>
+    <string name="label_sort">Sort by</string>
+    <string name="label_pet">Pet</string>
+    <string name="label_target">Review target</string>
+    <string name="label_rating">Rating</string>
+    <string name="label_pet_behavior">Pet behavior rating</string>
+    <string name="min_price">Min price</string>
+    <string name="max_price">Max price</string>
+    <string name="city">City</string>
+    <string name="latitude">Latitude (optional)</string>
+    <string name="longitude">Longitude (optional)</string>
+    <string name="max_distance">Max distance, km</string>
+    <string name="date_hint">Date (yyyy-MM-dd)</string>
+    <string name="time_hint">Time (HH:mm)</string>
+    <string name="max_duration">Max duration, min</string>
+    <string name="min_rating">Min company rating</string>
+    <string name="available_only">Available only</string>
+    <string name="search">Search</string>
+    <string name="nothing_found">Nothing found</string>
+
+    <string name="show_free_slots">Show free slots</string>
+    <string name="no_free_slots">No free slots that day</string>
+    <string name="choose_slot">Choose a free slot</string>
+    <string name="choose_pet">Add a pet first</string>
+    <string name="comment_hint">Comment</string>
+    <string name="book">Book</string>
+    <string name="reservation_created">Reservation created</string>
+
+    <string name="add_pet">Add pet</string>
+    <string name="name_hint">Name</string>
+    <string name="breed_hint">Breed</string>
+    <string name="birth_date_hint">Birth date (yyyy-MM-dd)</string>
+    <string name="notes_hint">Notes</string>
+
+    <string name="unread_count">%d unread</string>
+    <string name="pet_owner_line">Pet: %1$s, owner: %2$s</string>
+    <string name="caretaker_line">Caretaker: %s</string>
+    <string name="status_line">Status: %s</string>
+    <string name="set_status">Set status: %s</string>
+    <string name="chat">Chat</string>
+    <string name="report">Report</string>
+    <string name="reviews">Reviews</string>
+
+    <string name="chat_hint">Long-click your own message to edit it</string>
+    <string name="message_hint">Message</string>
+    <string name="edit_message">Edit message</string>
+    <string name="only_own_message">You can edit only your own messages</string>
+
+    <string name="mark_start">Mark start now</string>
+    <string name="mark_end">Mark end now</string>
+    <string name="actual_start">Started: %s</string>
+    <string name="actual_end">Finished: %s</string>
+    <string name="actions_hint">Actions performed</string>
+    <string name="was_fed">Pet was fed</string>
+    <string name="distance_hint">Distance walked, km</string>
+    <string name="add_photo">Add photo</string>
+    <string name="add_incident">Add incident</string>
+    <string name="image_read_failed">Cannot read the image</string>
+
+    <string name="pet_behavior">pet behavior %d/5</string>
+    <string name="review_saved">Review saved</string>
+
+    <string name="new_comment">New comment</string>
+    <string name="comments_hint">Click a comment to reply, long-click your own to edit</string>
+    <string name="write_comment">Write comment</string>
+    <string name="edit_comment">Edit comment</string>
+    <string name="only_own_comment">You can edit only your own comments</string>
+</resources>

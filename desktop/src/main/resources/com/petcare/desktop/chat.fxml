@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="6.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.petcare.desktop.controllers.ChatController">
+   <padding><Insets bottom="6.0" left="6.0" right="6.0" top="6.0" /></padding>
+   <children>
+      <Label fx:id="chatTitle" styleClass="section-title" text="Chat (select a reservation)" />
+      <Label styleClass="note-label" text="New messages from others are shown in bold. Opening the chat marks them as read." wrapText="true" />
+      <ListView fx:id="messagesList" VBox.vgrow="ALWAYS" />
+      <TextArea fx:id="messageArea" prefHeight="60.0" promptText="Type a message. Select your own message to edit it." wrapText="true" />
+      <HBox spacing="6.0">
+         <children>
+            <Button fx:id="sendButton" onAction="#sendMessage" text="Send" />
+            <Button fx:id="editButton" onAction="#editMessage" text="Save as edit of selected message" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

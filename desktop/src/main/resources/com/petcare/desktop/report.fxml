@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.petcare.desktop.controllers.ReportController">
+   <content>
+      <VBox fx:id="reportBox" spacing="6.0">
+         <padding><Insets bottom="6.0" left="6.0" right="6.0" top="6.0" /></padding>
+         <children>
+            <Label fx:id="reportTitle" styleClass="section-title" text="Service report (select a reservation)" />
+            <GridPane hgap="8.0" vgap="4.0">
+               <children>
+                  <Label text="Actual start:" />
+                  <Label fx:id="actualStartLabel" GridPane.columnIndex="1" />
+                  <Label text="Actual end:" GridPane.rowIndex="1" />
+                  <Label fx:id="actualEndLabel" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Fed:" GridPane.rowIndex="2" />
+                  <Label fx:id="fedLabel" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label text="Distance walked:" GridPane.rowIndex="3" />
+                  <Label fx:id="distanceLabel" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label text="What was done:" GridPane.rowIndex="4" />
+                  <Label fx:id="descriptionLabel" maxWidth="300.0" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+               </children>
+            </GridPane>
+            <Label styleClass="section-title" text="Photos" />
+            <TableView fx:id="photosTable" prefHeight="90.0">
+               <columns>
+                  <TableColumn fx:id="photoDateColumn" prefWidth="130.0" text="Uploaded" />
+                  <TableColumn fx:id="photoPathColumn" prefWidth="280.0" text="File" />
+               </columns>
+            </TableView>
+            <Label fx:id="photoStatus" styleClass="note-label" wrapText="true" />
+            <ImageView fx:id="photoView" fitHeight="200.0" fitWidth="300.0" preserveRatio="true" />
+            <Label styleClass="section-title" text="Incidents" />
+            <TableView fx:id="incidentsTable" prefHeight="110.0">
+               <columns>
+                  <TableColumn fx:id="incidentDateColumn" prefWidth="130.0" text="Registered" />
+                  <TableColumn fx:id="incidentTextColumn" prefWidth="190.0" text="Description" />
+                  <TableColumn fx:id="incidentStatusColumn" prefWidth="90.0" text="Status" />
+               </columns>
+            </TableView>
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+               <children>
+                  <ComboBox fx:id="incidentStatusCombo" prefWidth="130.0" />
+                  <Button onAction="#changeIncidentStatus" text="Set incident status" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>

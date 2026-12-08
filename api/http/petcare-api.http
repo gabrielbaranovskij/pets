@@ -1,0 +1,173 @@
+### PetCare API examples (IntelliJ HTTP client). Run "Log in" first: it stores the token.
+@host = http://localhost:8080
+
+### Log in as the owner (admin/admin, manager/manager, caretaker/caretaker, owner/owner, blocked/blocked)
+POST {{host}}/validateUser
+Content-Type: application/json
+
+{"login": "owner", "password": "owner"}
+
+> {% client.global.set("token", response.body.token); %}
+
+### Log in as the caretaker (replaces the token)
+POST {{host}}/validateUser
+Content-Type: application/json
+
+{"login": "caretaker", "password": "caretaker"}
+
+> {% client.global.set("token", response.body.token); %}
+
+### Companies
+GET {{host}}/companies
+Authorization: {{token}}
+
+###
+GET {{host}}/companies/1
+Authorization: {{token}}
+
+### Active services of a company
+GET {{host}}/companies/1/services
+Authorization: {{token}}
+
+### Comment tree of a company
+GET {{host}}/companies/1/comments
+Authorization: {{token}}
+
+### Write a comment (parentId null = top level, or the id of the comment you answer)
+POST {{host}}/companies/1/comments
+Authorization: {{token}}
+Content-Type: application/json
+
+{"text": "Great service!", "parentId": null}
+
+### Edit own comment
+PUT {{host}}/comments/1
+Authorization: {{token}}
+Content-Type: application/json
+
+{"text": "Great service, thanks!"}
+
+### Delete a comment (administrator only)
+DELETE {{host}}/comments/1
+Authorization: {{token}}
+
+### Search services (all parameters optional)
+GET {{host}}/services/search?type=WALKING&minPrice=10&maxPrice=30&city=Vilnius&lat=54.68&lon=25.27&maxDistanceKm=5&date=2026-12-14&time=10:00&species=DOG&size=LARGE&maxDuration=90&minRating=0&location=OUTDOORS&availableOnly=true&sort=price
+Authorization: {{token}}
+
+### One service
+GET {{host}}/services/1
+Authorization: {{token}}
+
+### Free slots of a service on a day
+GET {{host}}/services/1/free-slots?date=2026-12-14
+Authorization: {{token}}
+
+### My pets (owner)
+GET {{host}}/pets
+Authorization: {{token}}
+
+### Add a pet (owner)
+POST {{host}}/pets
+Authorization: {{token}}
+Content-Type: application/json
+
+{"name": "Kiwi", "species": "BIRD", "size": "SMALL", "breed": "Parrot", "birthDate": "2023-04-01", "notes": "Loud"}
+
+### Edit a pet (owner)
+PUT {{host}}/pets/1
+Authorization: {{token}}
+Content-Type: application/json
+
+{"name": "Rex", "species": "DOG", "size": "LARGE", "breed": "Husky", "birthDate": "2020-05-01", "notes": "Pulls on the leash"}
+
+### Delete a pet (owner; 409 if it has reservations)
+DELETE {{host}}/pets/3
+Authorization: {{token}}
+
+### My reservations (by role)
+GET {{host}}/reservations
+Authorization: {{token}}
+
+###
+GET {{host}}/reservations/1
+Authorization: {{token}}
+
+### Make a reservation (owner)
+POST {{host}}/reservations
+Authorization: {{token}}
+Content-Type: application/json
+
+{"serviceId": 1, "petId": 1, "startTime": "2026-12-14T09:00", "caretakerId": 4, "comment": "Please use the harness"}
+
+### Change status (PENDING -> CONFIRMED by the caretaker)
+PUT {{host}}/reservations/1/status
+Authorization: {{token}}
+Content-Type: application/json
+
+{"status": "CONFIRMED"}
+
+### Messages of a reservation (marks the other person's messages as read)
+GET {{host}}/reservations/1/messages
+Authorization: {{token}}
+
+###
+POST {{host}}/reservations/1/messages
+Authorization: {{token}}
+Content-Type: application/json
+
+{"text": "Hello, what time will you come?"}
+
+### Edit own message
+PUT {{host}}/messages/1
+Authorization: {{token}}
+Content-Type: application/json
+
+{"text": "Hello, what time will you arrive?"}
+
+### Service report (caretaker writes, owner reads)
+GET {{host}}/reservations/1/report
+Authorization: {{token}}
+
+###
+PUT {{host}}/reservations/1/report
+Authorization: {{token}}
+Content-Type: application/json
+
+{"actualStart": "2026-12-14T09:02", "actualEnd": "2026-12-14T10:01", "actionsDescription": "Walked in the park", "wasFed": true, "distanceWalkedKm": 3.2}
+
+### Upload a photo (tiny JPEG header as base64, use a real photo in the app)
+POST {{host}}/reservations/1/report/photos
+Authorization: {{token}}
+Content-Type: application/json
+
+{"base64": "/9j/4AAQSkZJRg=="}
+
+### Download a photo
+GET {{host}}/photos/1
+Authorization: {{token}}
+
+### Report an incident
+POST {{host}}/reservations/1/report/incidents
+Authorization: {{token}}
+Content-Type: application/json
+
+{"description": "The dog chewed the leash"}
+
+### Reviews of a reservation
+GET {{host}}/reservations/1/reviews
+Authorization: {{token}}
+
+### Owner reviews the company (target COMPANY or CARETAKER); only when COMPLETED
+POST {{host}}/reservations/1/reviews
+Authorization: {{token}}
+Content-Type: application/json
+
+{"target": "COMPANY", "rating": 5, "comment": "Very good", "petBehaviorRating": null}
+
+### Caretaker reviews the owner (target OWNER, petBehaviorRating required)
+POST {{host}}/reservations/1/reviews
+Authorization: {{token}}
+Content-Type: application/json
+
+{"target": "OWNER", "rating": 5, "comment": "Friendly owner", "petBehaviorRating": 4}

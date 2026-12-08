@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.petcare.desktop.controllers.MainController">
+   <top>
+      <MenuBar>
+         <menus>
+            <Menu text="File">
+               <items>
+                  <MenuItem onAction="#logout" text="Logout" />
+                  <SeparatorMenuItem />
+                  <MenuItem onAction="#exit" text="Exit" />
+               </items>
+            </Menu>
+            <Menu text="Data">
+               <items>
+                  <MenuItem onAction="#refreshAll" text="Refresh all" />
+                  <SeparatorMenuItem />
+                  <MenuItem fx:id="connectItem" onAction="#connect" text="Connect" />
+                  <MenuItem fx:id="disconnectItem" onAction="#disconnect" text="Disconnect" />
+               </items>
+            </Menu>
+            <Menu text="Help">
+               <items>
+                  <MenuItem onAction="#about" text="About" />
+               </items>
+            </Menu>
+         </menus>
+      </MenuBar>
+   </top>
+   <center>
+      <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+            <Tab fx:id="usersTab" text="Users">
+               <content><fx:include fx:id="users" source="users-tab.fxml" /></content>
+            </Tab>
+            <Tab fx:id="companiesTab" text="Companies">
+               <content><fx:include fx:id="companies" source="companies-tab.fxml" /></content>
+            </Tab>
+            <Tab fx:id="servicesTab" text="Services">
+               <content><fx:include fx:id="services" source="services-tab.fxml" /></content>
+            </Tab>
+            <Tab fx:id="calendarTab" text="Calendar">
+               <content><fx:include fx:id="calendar" source="calendar-tab.fxml" /></content>
+            </Tab>
+            <Tab fx:id="reservationsTab" text="Reservations">
+               <content><fx:include fx:id="reservations" source="reservations-tab.fxml" /></content>
+            </Tab>
+            <Tab fx:id="reviewsTab" text="Reviews and comments">
+               <content><fx:include fx:id="reviews" source="reviews-tab.fxml" /></content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+   <bottom>
+      <HBox spacing="20.0" styleClass="status-bar">
+         <children>
+            <Label fx:id="userStatus" />
+            <Label fx:id="dbStatus" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

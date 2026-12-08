@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="service_types">
+        <item>VETERINARY</item>
+        <item>GROOMING</item>
+        <item>WALKING</item>
+        <item>BOARDING</item>
+        <item>SITTING</item>
+        <item>TRAINING</item>
+    </string-array>
+    <string-array name="locations">
+        <item>AT_PROVIDER</item>
+        <item>AT_CLIENT_HOME</item>
+        <item>OUTDOORS</item>
+    </string-array>
+    <string-array name="species">
+        <item>DOG</item>
+        <item>CAT</item>
+        <item>BIRD</item>
+        <item>RODENT</item>
+        <item>REPTILE</item>
+        <item>OTHER</item>
+    </string-array>
+    <string-array name="sizes">
+        <item>SMALL</item>
+        <item>MEDIUM</item>
+        <item>LARGE</item>
+    </string-array>
+    <string-array name="sort_options">
+        <item>price</item>
+        <item>distance</item>
+        <item>rating</item>
+        <item>popularity</item>
+    </string-array>
+    <string-array name="targets_owner">
+        <item>COMPANY</item>
+        <item>CARETAKER</item>
+    </string-array>
+    <string-array name="targets_caretaker">
+        <item>OWNER</item>
+    </string-array>
+    <string-array name="ratings">
+        <item>5</item>
+        <item>4</item>
+        <item>3</item>
+        <item>2</item>
+        <item>1</item>
+    </string-array>
+</resources>

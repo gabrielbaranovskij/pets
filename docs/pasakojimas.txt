@@ -1,53 +1,109 @@
-PETCARE LABORAI: ką rodyti ir ką sakyti
+PETCARE DESKTOP: ką rodyti ir ką sakyti
 
 PRIEŠ PRADEDANT (patikrink namuose)
 - Įjungtas MySQL (XAMPP, Start)
-- Paleidimas: ./mvnw javafx:run
-- Prisijungimas: admin / admin
-- Pasidaryk 1-2 adresus ir kelis įrašus iš anksto, kad lentelės nebūtų tuščios
+- Paleidimas: iš aplanko desktop/ ./mvnw javafx:run (arba IntelliJ: com.petcare.desktop.Launcher)
+- Tuščioje DB programa pati sukuria demo duomenis (admin/admin, manager/manager, caretaker, owner, blocked)
+- Prisijungimas: admin / admin (viskas) arba manager / manager (tik savo įmonė)
 
 === LAB1: klasės ir GUI ===
 
 1. KLASĖS (rodyti class-diagram.puml nuotrauką)
-- Pagrindinės: Company, PetOwner, Pet, Caretaker, CompanyManager, PetService, Address, Review, Comment, WorkDay, ServiceReport
+- Pagrindinės: User (PetOwner, Caretaker, CompanyManager, Administrator), Company, Address, Pet, PetService,
+  WorkDay, WorkBreak, TimeOff, Reservation, StatusChange, Message, ServiceReport, ReportPhoto, Incident, Review, Comment
 - Ryšiai: Company turi paslaugas (kompozicija, trinant įmonę dingsta jos paslaugos), įmonė turi adresą
-- Komentaras turi nuorodą į tėvinį komentarą (atsakymai į atsakymus)
+- Komentaras turi nuorodą į tėvinį komentarą (atsakymai į atsakymus, gylis neribotas)
 - Slaptažodžiai saugomi kaip BCrypt hash, ne tekstu
 
 2. GUI (rodyti gyvai)
-- Prisijungimo langas, tada pagrindinis langas
-- Tab'ai viršuje: kiekviena klasė turi savo skiltį (Users, Companies, Addresses ir t.t.)
-- Lentelė rodo duomenis iš DB
-- Create / Edit atidaro papildomą langą su forma
-- Forma: tekstiniai laukai, datos, checkbox, FileChooser nuotraukai
-- Combo ir sąrašai pildomi iš DB (pvz. Address pasirenkamas iš jau sukurtų adresų, todėl adresą pirma reikia sukurti skiltyje Addresses)
+- Prisijungimo langas, tada pagrindinis langas su meniu (File, Data, Help) ir skirtukais (tab'ais)
+- Skirtukai: Users, Companies, Services, Calendar, Reservations, Reviews and comments
+- Papildomas langas: Users -> New pet owner / Edit atidaro atskirą langą su forma
+- Iššokantys langai: klaidos, informacijos ir patvirtinimo (Delete paklausia "ar tikrai")
+- Lentelės rodo duomenis iš DB, ComboBox'ai pildomi iš DB (įmonės, paslaugos, prižiūrėtojai)
+- Kiti elementai: DatePicker, CheckBox (gyvūnų rūšys ir dydžiai), ListView su keliais pasirinkimais
+  (paslaugos prižiūrėtojai, Ctrl + click), TreeView (komentarų medis)
 
 3. VALIDACIJA
-- Pabandyk išsaugoti tuščią privalomą lauką: forma rodo klaidos tekstą ir neišsaugo
-- Pabandyk blogą platumą (pvz. 200): pasako, kad turi būti tarp -90 ir 90
-- Pavyzdys su data ar kaina, kuri negali būti neigiama
+- Paslauga be pavadinimo: "Title is required."
+- Kaina -5 arba "abc": "Price must be between 0.0 and 10000.0." / "Price must be a number."
+- Darbo diena 17:00-09:00: "End time must be after start time."
+- Atostogos, kur pabaiga prieš pradžią: klaida
+- Naujas vartotojas su jau esamu vardu: "Username ... is already taken."
 
 4. CRUD GUI
-- Create: pridėti įrašą
-- Read: lentelė + paieška ir filtrai viršuje
-- Update: pažymėti eilutę, Edit
-- Delete: pažymėti eilutę, Delete (paklausia patvirtinimo)
+- Create: "Add as new" (arba New ... mygtukai skirtuke Users)
+- Read: lentelės; pažymėjus eilutę duomenys atsiranda formoje
+- Update: pakeisti formą, "Save changes"
+- Delete: "Delete" (paklausia patvirtinimo)
 
 === LAB2: DB logika ===
 
-1. PRISIJUNGIMAS: meniu Data -> Connect / Disconnect, apačioje rodo "Database: connected"
-   Jei MySQL išjungtas, parodo klaidos langą
-2. GAVIMAS: pilnas sąrašas ir filtruotas (filtras vykdomas DB užklausoje, ne programoje)
-3. ĮRAŠYMAS: Create bet kurioje skiltyje, tada parodyk, kad įrašas liko po Refresh all
+1. PRISIJUNGIMAS: meniu Data -> Disconnect (skirtukai užsirakina, apačioje "Database: disconnected"),
+   Data -> Connect (apačioje "Database: connected (...)"). Jei MySQL išjungtas, parodo klaidos langą.
+2. GAVIMAS: pilnas sąrašas (bet kuri lentelė) ir filtruotas: Reservations skirtuke filtras pagal būseną
+   ir paslaugą, filtras vykdomas DB užklausoje (CustomHibernate.getReservations)
+3. ĮRAŠYMAS: Create bet kuriame skirtuke, tada Data -> Refresh all, įrašas liko
 4. ŠALINIMAS: Delete, tada Refresh all
-5. REDAGAVIMAS: Edit, pakeisk lauką, tada Refresh all
+5. REDAGAVIMAS: Save changes, tada Refresh all
+
+=== KURSINIS: ką rodo desktop programa ===
+
+ROLĖS (3, 4, 5 reikalavimai)
+- Bandyk prisijungti owner / owner: "Only administrators and company managers can use the desktop app"
+- Bandyk blocked / blocked: "This user is blocked and cannot log in."
+- admin mato visus 6 skirtukus ir visų įmonių duomenis
+- manager mato tik Services, Calendar, Reservations, Reviews and comments ir tik savo įmonės duomenis
+
+USERS (tik administratorius)
+- Visi vartotojai, stulpelis Type rodo tipą
+- New pet owner / caretaker / company manager / administrator -> atskiras langas, rodomi tik to tipo laukai
+- Block / unblock
+- Pažymėjus savininką apačioje jo gyvūnai: pridėti, redaguoti, ištrinti
+
+COMPANIES (tik administratorius)
+- Įmonės su adresu, Rating stulpelis = aktyvių atsiliepimų vidurkis
+
+SERVICES (7 reikalavimas)
+- Sukurti paslaugą, keisti info ir kainą, pažymėti rūšis ir dydžius, priskirti prižiūrėtojus,
+  "Temporarily unavailable"
+- Apačioje pažymėtos paslaugos rezervacijų istorija
+- Delete paslaugai su rezervacijomis (Dog walk 1h): neištrina, parodo pranešimą ir pažymi Active = no
+
+CALENDAR (8 reikalavimas)
+- Pasirinkti prižiūrėtoją: darbo dienos ir valandos, pertraukos, atostogos / nedarbo dienos,
+  max gyvūnų vienu metu
+- Free slots: pasirinkti paslaugą ir datą (pvz. artimiausią pirmadienį) -> laisvi laikai.
+  Pertrauka 12-13 nerodoma; pridėk atostogas tai dienai -> laisvų laikų nebelieka
+
+RESERVATIONS (9, 10, 11 reikalavimai)
+- Filtras pagal būseną ir paslaugą
+- PENDING rezervacija -> Change status to CONFIRMED; ComboBox'e tik leidžiami perėjimai
+  (ReservationRules); apačioje būsenų istorija (StatusChange)
+- Chat: naujos kitų žinutės paryškintos (NEW, geltonas fonas); atidarius pažymimos perskaitytomis.
+  Send siunčia žinutę vadovo / admin vardu; pažymėjus savo žinutę galima ją pataisyti (edited)
+- Service report: faktinė pradžia ir pabaiga, ką darė, ar pamaitintas, nueitas atstumas, nuotraukos,
+  incidentai; incidento būseną galima pakeisti
+
+REVIEWS AND COMMENTS (12, 13 reikalavimai)
+- Atsiliepimų lentelė; įmonės ir prižiūrėtojų įvertinimas skaičiuojamas tik iš aktyvių atsiliepimų
+- Admin: Activate / deactivate -> įvertinimas pasikeičia; Delete review
+- Komentarų medis: naujas komentaras, atsakymas į pažymėtą, savo komentaro redagavimas,
+  admin ištrina netinkamą komentarą kartu su atsakymais
 
 KAS UŽ KULISŲ (jei paklaus)
 - Hibernate / JPA, MySQL, persistence.xml (hbm2ddl update, lentelės sukuriamos pačios)
-- Vienas bendras GenericHibernate su CRUD visoms klasėms, CustomHibernate prideda filtravimą
-- Testai su H2: ./mvnw test, 22 testai
+- GenericHibernate: create, update, delete, findById, findAll visoms klasėms;
+  CustomHibernate: konkrečios užklausos (pvz. įmonės paslaugos, filtruotos rezervacijos)
+- Kiekvienas skirtukas = vienas FXML + vienas controller (controllers paketas)
+- logic paketas: FreeSlotCalculator (laisvi laikai), ReservationRules (būsenų taisyklės), DemoData
+- Testai su H2: ./mvnw test, 23 testai
 
 JEI PAKLAUS "KODĖL TAIP"
-- Viena bendra CRUD klasė visoms esybėms, kad nereikėtų kartoti kodo 11 kartų
-- Forma generuojama iš laukų aprašo (FieldSpec), todėl nauja klasė = keli eilutės
+- Viena bendra CRUD klasė visoms esybėms, kad nereikėtų kartoti kodo
+- Redaguojant pirma paimama naujausia kopija iš DB (findById), tada išsaugoma, kad nebūtų perrašyti
+  kitų pakeitimai
+- hibernate.enable_lazy_load_no_trans: lentelės gali skaityti susijusius sąrašus (pvz. savininko gyvūnus)
+  ir uždarius EntityManager
+- Laisvų laikų taisyklės tokios pačios kaip API (docs/api-contract.md), todėl Android ir desktop rodo tą patį
 - Hash vietoj slaptažodžio, nes slaptažodžio DB laikyti tekstu negalima
