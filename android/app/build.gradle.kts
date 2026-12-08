@@ -5,13 +5,13 @@ plugins {
 android {
     namespace = "com.example.petcare"
     compileSdk {
-        version = release(37)
+        version = release(36) { minorApiLevel = 1 }
     }
 
     defaultConfig {
         applicationId = "com.example.petcare"
         minSdk = 30
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -20,10 +20,6 @@ android {
 
     buildTypes {
         release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-            }
         }
     }
     compileOptions {
